@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo Automatizado</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #2c3e50;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .semaforo {
+            width: 120px;
+            height: 320px;
+            background-color: #1a1a1a;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .luz {
+            width: 80px;
+            height: 80px;
+            background-color: #333;
+            border-radius: 50%;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Cores quando ativas com efeito de brilho */
+        .vermelho.ativo {
+            background-color: #ff3333;
+            box-shadow: 0 0 30px #ff3333;
+        }
+
+        .amarelo.ativo {
+            background-color: #ffcc00;
+            box-shadow: 0 0 30px #ffcc00;
+        }
+
+        .verde.ativo {
+            background-color: #33cc33;
+            box-shadow: 0 0 30px #33cc33;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="semaforo">
+        <div id="luz-vermelha" class="luz vermelho"></div>
+        <div id="luz-amarela" class="luz amarelo"></div>
+        <div id="luz-verde" class="luz verde"></div>
+    </div>
+
+    <script>
+        const vermelho = document.getElementById('luz-vermelha');
+        const amarela = document.getElementById('luz-amarela');
+        const verde = document.getElementById('luz-verde');
+
+        function desativarLuzes() {
+            vermelho.classList.remove('ativo');
+            amarela.classList.remove('ativo');
+            verde.classList.remove('ativo');
+        }
+
+        function ligarVermelho() {
+            desativarLuzes();
+            vermelho.classList.add('ativo');
+            // Fica 6 segundos (6000ms) no vermelho, depois muda para o verde
+            setTimeout(ligarVerde, 6000);
+        }
+
+        function ligarVerde() {
+            desativarLuzes();
+            verde.classList.add('ativo');
+            // Fica 6 segundos (6000ms) no verde, depois muda para o amarelo
+            setTimeout(ligarAmarelo, 6000);
+        }
+
+        function ligarAmarelo() {
+            desativarLuzes();
+            amarela.classList.add('ativo');
+            // Fica 3 segundos (3000ms) no amarelo, depois volta para o vermelho
+            setTimeout(ligarVermelho, 3000);
+        }
+
+        // Inicia o ciclo do semáforo
+        ligarVermelho();
+    </script>
+
+</body>
+</html>
